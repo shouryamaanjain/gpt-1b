@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(nvidia-smi:*)",
+      "Bash(echo:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(unset:*)",
+      "Bash(timeout 300 python:*)",
+      "Bash(chmod:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

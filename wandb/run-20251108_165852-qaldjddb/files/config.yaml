@@ -1,0 +1,227 @@
+_wandb:
+    value:
+        cli_version: 0.22.3
+        e:
+            z1wmeqku26rx8lywvev8d9znyf0r28wo:
+                args:
+                    - --config
+                    - config.yaml
+                codePath: train.py
+                codePathLocal: train.py
+                cpu_count: 96
+                cpu_count_logical: 192
+                cudaVersion: "12.4"
+                disk:
+                    /:
+                        total: "322122547200"
+                        used: "9795349504"
+                email: jainshouryamaan@gmail.com
+                executable: /root/miniconda3/envs/gpt/bin/python3.11
+                gpu: NVIDIA H200
+                gpu_count: 6
+                gpu_nvidia:
+                    - architecture: Hopper
+                      cudaCores: 16896
+                      memoryTotal: "150754820096"
+                      name: NVIDIA H200
+                      uuid: GPU-bd14493d-d38c-853b-8f7b-e6e7d58450d2
+                    - architecture: Hopper
+                      cudaCores: 16896
+                      memoryTotal: "150754820096"
+                      name: NVIDIA H200
+                      uuid: GPU-0485d483-62df-2945-7cc3-506bcc94cc18
+                    - architecture: Hopper
+                      cudaCores: 16896
+                      memoryTotal: "150754820096"
+                      name: NVIDIA H200
+                      uuid: GPU-c7b5757f-dbca-197a-aced-7be2119394c1
+                    - architecture: Hopper
+                      cudaCores: 16896
+                      memoryTotal: "150754820096"
+                      name: NVIDIA H200
+                      uuid: GPU-da807083-fc91-eeb8-aa64-e9ff935420b1
+                    - architecture: Hopper
+                      cudaCores: 16896
+                      memoryTotal: "150754820096"
+                      name: NVIDIA H200
+                      uuid: GPU-c594f2c1-ee92-6d7c-61c0-84f2120e0421
+                    - architecture: Hopper
+                      cudaCores: 16896
+                      memoryTotal: "150754820096"
+                      name: NVIDIA H200
+                      uuid: GPU-11592c11-f4e8-79ec-9041-970ccf8a8a69
+                host: 96b189521da6
+                memory:
+                    total: "3246511980544"
+                os: Linux-6.8.0-87-generic-x86_64-with-glibc2.39
+                program: /workspace/gpt/train.py
+                python: CPython 3.11.14
+                root: /workspace/gpt
+                startedAt: "2025-11-08T16:58:52.802811Z"
+                writerId: z1wmeqku26rx8lywvev8d9znyf0r28wo
+        m: []
+        python_version: 3.11.14
+        t:
+            "1":
+                - 1
+                - 11
+                - 49
+                - 51
+            "2":
+                - 1
+                - 11
+                - 49
+                - 51
+            "3":
+                - 16
+            "4": 3.11.14
+            "5": 0.22.3
+            "6": 4.57.1
+            "12": 0.22.3
+            "13": linux-x86_64
+checkpointing:
+    value:
+        async_save: true
+        checkpoint_dir: /workspace/gpt/checkpoints
+        final_checkpoint_dir: /workspace/gpt/trained_model
+        keep_last_n: 3
+        save_interval: 1000
+        save_optimizer: true
+        save_safetensors: true
+compute:
+    value:
+        backend: nccl
+        cudnn_benchmark: true
+        gpu_memory: 143771
+        init_method: env://
+        num_gpus: 6
+        tf32: true
+data:
+    value:
+        dataset_name: HuggingFaceFW/fineweb-edu
+        dataset_split: train
+        min_edu_score: 3
+        num_workers: 4
+        pack_sequences: true
+        pin_memory: true
+        prefetch_factor: 2
+        seed: 42
+        shuffle_before_pack: true
+        streaming: true
+        validation_split: 0.005
+        validation_tokens: 50000
+evaluation:
+    value:
+        benchmark_batch_size: 4
+        benchmarks:
+            - hellaswag
+            - arc_easy
+            - arc_challenge
+            - mmlu
+            - truthfulqa_mc2
+        eval_interval: 500
+        eval_steps: 24
+        run_benchmarks: true
+fsdp:
+    value:
+        auto_wrap_policy: transformer_layer
+        backward_prefetch: BACKWARD_PRE
+        buffer_dtype: fp32
+        enabled: true
+        forward_prefetch: true
+        gradient_as_bucket_view: true
+        min_num_params: 1000000
+        param_dtype: bf16
+        reduce_dtype: bf16
+        sharding_strategy: FULL_SHARD
+        sync_module_states: true
+        use_orig_params: true
+logging:
+    value:
+        log_gradients: false
+        log_interval: 10
+        log_system_metrics: true
+        log_weights: false
+        track_metrics:
+            - loss
+            - perplexity
+            - learning_rate
+            - grad_norm
+            - tokens_per_second
+            - mfu
+            - gpu_memory_allocated
+            - gpu_memory_reserved
+        use_wandb: true
+        wandb_entity: null
+        wandb_project: gpt-1b-training
+        wandb_run_name: null
+misc:
+    value:
+        detect_anomaly: false
+        deterministic: false
+        profile: false
+        resume_from_checkpoint: null
+        seed: 42
+model:
+    value:
+        activation: swiglu
+        attention_dropout: 0
+        d_model: 2048
+        dropout: 0
+        head_dim: 128
+        initializer_range: 0.02
+        intermediate_size: 5461
+        max_seq_len: 2048
+        n_heads: 16
+        n_kv_heads: 4
+        n_layers: 24
+        residual_dropout: 0
+        tie_word_embeddings: true
+        use_bias: false
+        use_flash_attention: true
+        use_rmsnorm: true
+        use_rope: true
+        vocab_size: 65536
+overfit_test:
+    value:
+        enabled: false
+        expected_loss: 0.1
+        max_steps: 1000
+        num_samples: 2000
+        target_tokens: 4000000
+paths:
+    value:
+        cache_dir: /workspace/gpt/.cache
+        data_dir: /workspace/gpt/data
+        log_dir: /workspace/gpt/logs
+        project_dir: /workspace/gpt
+tokenizer:
+    value:
+        min_frequency: 2
+        pretrained_name: gpt2
+        special_tokens:
+            - <|endoftext|>
+            - <|padding|>
+        type: pretrained
+        vocab_size: 65536
+training:
+    value:
+        adam_beta1: 0.9
+        adam_beta2: 0.95
+        adam_epsilon: 1e-08
+        compile_model: true
+        global_batch_size: 2097152
+        gradient_accumulation_steps: 21
+        gradient_checkpointing: true
+        learning_rate: 0.0004
+        lr_scheduler: cosine
+        max_grad_norm: 1
+        micro_batch_size: 8
+        min_lr_ratio: 0.1
+        mixed_precision: bf16
+        optimizer: adamw
+        sequence_length: 2048
+        total_tokens: 20000000000
+        use_stable_embedding: true
+        warmup_ratio: 0.03
+        weight_decay: 0.1

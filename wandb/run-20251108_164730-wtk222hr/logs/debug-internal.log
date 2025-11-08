@@ -1,0 +1,6 @@
+{"time":"2025-11-08T16:47:30.431400139Z","level":"INFO","msg":"stream: starting","core version":"0.22.3"}
+{"time":"2025-11-08T16:47:30.999721522Z","level":"INFO","msg":"stream: created new stream","id":"wtk222hr"}
+{"time":"2025-11-08T16:47:30.999869672Z","level":"INFO","msg":"handler: started","stream_id":"wtk222hr"}
+{"time":"2025-11-08T16:47:31.000115475Z","level":"INFO","msg":"stream: started","id":"wtk222hr"}
+{"time":"2025-11-08T16:47:31.000363818Z","level":"INFO","msg":"writer: started","stream_id":"wtk222hr"}
+{"time":"2025-11-08T16:47:31.000518544Z","level":"INFO","msg":"sender: started","stream_id":"wtk222hr"}

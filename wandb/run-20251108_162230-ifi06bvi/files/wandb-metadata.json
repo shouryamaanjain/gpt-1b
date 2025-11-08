@@ -1,0 +1,75 @@
+{
+  "os":  "Linux-6.8.0-87-generic-x86_64-with-glibc2.39",
+  "python":  "CPython 3.11.14",
+  "startedAt":  "2025-11-08T16:22:30.196042Z",
+  "args":  [
+    "--config",
+    "config.yaml"
+  ],
+  "program":  "/workspace/gpt/train.py",
+  "codePath":  "train.py",
+  "codePathLocal":  "train.py",
+  "email":  "jainshouryamaan@gmail.com",
+  "root":  "/workspace/gpt",
+  "host":  "96b189521da6",
+  "executable":  "/root/miniconda3/envs/gpt/bin/python3.11",
+  "cpu_count":  96,
+  "cpu_count_logical":  192,
+  "gpu":  "NVIDIA H200",
+  "gpu_count":  6,
+  "disk":  {
+    "/":  {
+      "total":  "322122547200",
+      "used":  "9280613376"
+    }
+  },
+  "memory":  {
+    "total":  "3246511980544"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA H200",
+      "memoryTotal":  "150754820096",
+      "cudaCores":  16896,
+      "architecture":  "Hopper",
+      "uuid":  "GPU-bd14493d-d38c-853b-8f7b-e6e7d58450d2"
+    },
+    {
+      "name":  "NVIDIA H200",
+      "memoryTotal":  "150754820096",
+      "cudaCores":  16896,
+      "architecture":  "Hopper",
+      "uuid":  "GPU-0485d483-62df-2945-7cc3-506bcc94cc18"
+    },
+    {
+      "name":  "NVIDIA H200",
+      "memoryTotal":  "150754820096",
+      "cudaCores":  16896,
+      "architecture":  "Hopper",
+      "uuid":  "GPU-c7b5757f-dbca-197a-aced-7be2119394c1"
+    },
+    {
+      "name":  "NVIDIA H200",
+      "memoryTotal":  "150754820096",
+      "cudaCores":  16896,
+      "architecture":  "Hopper",
+      "uuid":  "GPU-da807083-fc91-eeb8-aa64-e9ff935420b1"
+    },
+    {
+      "name":  "NVIDIA H200",
+      "memoryTotal":  "150754820096",
+      "cudaCores":  16896,
+      "architecture":  "Hopper",
+      "uuid":  "GPU-c594f2c1-ee92-6d7c-61c0-84f2120e0421"
+    },
+    {
+      "name":  "NVIDIA H200",
+      "memoryTotal":  "150754820096",
+      "cudaCores":  16896,
+      "architecture":  "Hopper",
+      "uuid":  "GPU-11592c11-f4e8-79ec-9041-970ccf8a8a69"
+    }
+  ],
+  "cudaVersion":  "12.4",
+  "writerId":  "36iy37ehr83ryjb3pwi8363zqynds4cn"
+}

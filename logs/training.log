@@ -1,0 +1,98 @@
+W1108 17:13:12.976000 135595368470336 torch/distributed/run.py:779] 
+W1108 17:13:12.976000 135595368470336 torch/distributed/run.py:779] *****************************************
+W1108 17:13:12.976000 135595368470336 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1108 17:13:12.976000 135595368470336 torch/distributed/run.py:779] *****************************************
+================================================================================
+GPT-1B Training
+================================================================================
+
+Configuration loaded from: config.yaml
+World size: 6
+GPUs: 6
+wandb: Currently logged in as: jainshouryamaan (emplode) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run vsapn5jz
+wandb: Tracking run with wandb version 0.22.3
+wandb: Run data is saved locally in /workspace/gpt/wandb/run-20251108_171328-vsapn5jz
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run honest-smoke-17
+wandb: ⭐️ View project at https://wandb.ai/emplode/gpt-1b-training
+wandb: 🚀 View run at https://wandb.ai/emplode/gpt-1b-training/runs/vsapn5jz
+
+Loading tokenizer...
+
+Creating model...
+Model initialized with 1191.23M parameters
+Loading FineWeb-Edu dataset (train)...
+Model initialized with 1191.23M parameters
+Loading FineWeb-Edu dataset (train)...
+Model initialized with 1191.23M parameters
+Model parameters: 1191.23M
+Gradient checkpointing enabled
+Model wrapped with FSDP
+
+Training configuration:
+  Total tokens: 20,000,000,000
+  Tokens per batch: 2,064,384
+  Total steps: 9,688
+  Gradient accumulation steps: 21
+
+Creating dataloader...
+Loading FineWeb-Edu dataset (train)...
+Model initialized with 1191.23M parameters
+Model initialized with 1191.23M parameters
+Model initialized with 1191.23M parameters
+Loading FineWeb-Edu dataset (train)...
+Loading FineWeb-Edu dataset (train)...
+Loading FineWeb-Edu dataset (train)...
+Token indices sequence length is longer than the specified maximum sequence length for this model (3982 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (6138 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (2720 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (4479 > 2048). Running this sequence through the model will result in indexing errors
+
+Starting training...
+================================================================================
+Token indices sequence length is longer than the specified maximum sequence length for this model (2720 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (6138 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (3982 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (4479 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (6138 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (2720 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (4479 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (3982 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (6138 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (2720 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (3982 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (6138 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (6138 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (3982 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (2720 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (2720 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (4479 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (4479 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (4479 > 2048). Running this sequence through the model will result in indexing errors
+Token indices sequence length is longer than the specified maximum sequence length for this model (3982 > 2048). Running this sequence through the model will result in indexing errors
+/root/miniconda3/envs/gpt/lib/python3.11/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+/root/miniconda3/envs/gpt/lib/python3.11/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+/root/miniconda3/envs/gpt/lib/python3.11/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+/root/miniconda3/envs/gpt/lib/python3.11/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+/root/miniconda3/envs/gpt/lib/python3.11/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+/root/miniconda3/envs/gpt/lib/python3.11/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+Step 10/9688 | Loss: 24.9980 | LR: 1.38e-05 | Tokens/sec: 79035 | MFU: 169.47%
+Step 20/9688 | Loss: 9.3482 | LR: 2.76e-05 | Tokens/sec: 81091 | MFU: 173.88%
+Step 30/9688 | Loss: 8.5961 | LR: 4.14e-05 | Tokens/sec: 81816 | MFU: 175.43%
+Step 40/9688 | Loss: 8.0225 | LR: 5.52e-05 | Tokens/sec: 82166 | MFU: 176.18%
+Step 50/9688 | Loss: 7.7061 | LR: 6.90e-05 | Tokens/sec: 82399 | MFU: 176.68%
+Step 60/9688 | Loss: 7.5582 | LR: 8.28e-05 | Tokens/sec: 82548 | MFU: 177.00%
+Step 70/9688 | Loss: 7.3705 | LR: 9.66e-05 | Tokens/sec: 82660 | MFU: 177.24%
+Step 80/9688 | Loss: 7.5617 | LR: 1.10e-04 | Tokens/sec: 82735 | MFU: 177.40%
+Step 90/9688 | Loss: 7.4874 | LR: 1.24e-04 | Tokens/sec: 82799 | MFU: 177.54%
+Step 100/9688 | Loss: 7.2279 | LR: 1.38e-04 | Tokens/sec: 82843 | MFU: 177.63%
+Step 110/9688 | Loss: 7.1415 | LR: 1.52e-04 | Tokens/sec: 82883 | MFU: 177.72%
+Step 120/9688 | Loss: 6.8572 | LR: 1.66e-04 | Tokens/sec: 82920 | MFU: 177.80%
+Step 130/9688 | Loss: 7.0502 | LR: 1.79e-04 | Tokens/sec: 82943 | MFU: 177.85%

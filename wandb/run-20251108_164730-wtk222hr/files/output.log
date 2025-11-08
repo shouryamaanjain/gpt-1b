@@ -1,0 +1,26 @@
+
+Loading tokenizer...
+
+Creating model...
+Model initialized with 1191.23M parameters
+Model parameters: 1191.23M
+Gradient checkpointing enabled
+Model wrapped with FSDP
+Compiling model with torch.compile...
+
+Training configuration:
+  Total tokens: 20,000,000,000
+  Tokens per batch: 2,064,384
+  Total steps: 9,688
+  Gradient accumulation steps: 21
+
+Creating dataloader...
+Loading FineWeb-Edu dataset (train)...
+`trust_remote_code` is not supported anymore.
+Please check that the Hugging Face dataset 'HuggingFaceFW/fineweb-edu' isn't based on a loading script and remove `trust_remote_code`.
+If the dataset is based on a loading script, please ask the dataset author to remove it and convert it to a standard format like Parquet.
+
+Starting training...
+================================================================================
+/workspace/gpt/train.py:351: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=False)  # Not needed for BF16

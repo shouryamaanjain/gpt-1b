@@ -1,0 +1,6 @@
+{"time":"2025-11-08T17:13:28.550656577Z","level":"INFO","msg":"stream: starting","core version":"0.22.3"}
+{"time":"2025-11-08T17:13:29.015252116Z","level":"INFO","msg":"stream: created new stream","id":"vsapn5jz"}
+{"time":"2025-11-08T17:13:29.015410404Z","level":"INFO","msg":"handler: started","stream_id":"vsapn5jz"}
+{"time":"2025-11-08T17:13:29.015613522Z","level":"INFO","msg":"stream: started","id":"vsapn5jz"}
+{"time":"2025-11-08T17:13:29.015864527Z","level":"INFO","msg":"writer: started","stream_id":"vsapn5jz"}
+{"time":"2025-11-08T17:13:29.015951337Z","level":"INFO","msg":"sender: started","stream_id":"vsapn5jz"}

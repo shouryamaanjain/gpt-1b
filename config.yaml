@@ -1,0 +1,267 @@
+# GPT-1B Training Configuration
+# Complete configuration for training a 1.19 billion parameter GPT model from scratch
+# Training on 20 billion tokens from FineWeb-Edu dataset
+
+# ============================================================================
+# MODEL ARCHITECTURE - 1 BILLION PARAMETERS
+# ============================================================================
+model:
+  # Model size configuration (scaled to ~1B parameters)
+  n_layers: 24                    # Number of transformer blocks
+  d_model: 2048                   # Hidden dimension / model width
+  n_heads: 16                     # Number of query attention heads
+  n_kv_heads: 4                   # Number of key/value heads (Grouped Query Attention, ratio 4:1)
+  head_dim: 128                   # Dimension per head (d_model / n_heads)
+
+  # FFN configuration (SwiGLU activation)
+  intermediate_size: 5461         # FFN intermediate dimension (~8/3 * d_model for SwiGLU)
+  activation: "swiglu"            # Activation function: swiglu or geglu
+
+  # Tokenizer and vocabulary
+  vocab_size: 65536               # Vocabulary size (power of 2 for efficiency)
+  max_seq_len: 2048               # Maximum sequence length
+
+  # Architecture improvements
+  use_flash_attention: true       # Use Flash Attention 2 (mandatory, 2-4x speedup)
+  use_rope: true                  # Use Rotary Position Embeddings
+  use_rmsnorm: true               # Use RMSNorm instead of LayerNorm
+  use_bias: false                 # No bias in linear layers (modern practice)
+  tie_word_embeddings: true       # Tie input/output embedding weights
+
+  # Regularization
+  dropout: 0.0                    # Dropout rate (usually 0 for pretraining)
+  attention_dropout: 0.0          # Attention dropout rate
+  residual_dropout: 0.0           # Residual dropout rate
+
+  # Model initialization
+  initializer_range: 0.02         # Standard deviation for weight initialization
+
+  # Estimated parameters: ~1.0B
+  # Breakdown:
+  #   - Embeddings: 65536 * 2048 = 134.2M
+  #   - Per layer: ~36.0M (attention: ~10.5M, FFN: ~22.4M, norms: ~0.004M)
+  #   - 24 layers: 864.0M
+  #   - Total: ~998M parameters (≈1B)
+
+# ============================================================================
+# TRAINING HYPERPARAMETERS
+# ============================================================================
+training:
+  # Training scale - 20 BILLION TOKENS (GPT-3 paper recommends ~20x params in tokens)
+  total_tokens: 20_000_000_000    # 20B tokens for 1B parameter model
+  global_batch_size: 2_097_152    # 2M tokens per batch (effective batch size)
+  micro_batch_size: 8             # Batch size per GPU (will tune: 4, 8, 16, 32)
+  sequence_length: 2048           # Sequence length in tokens
+
+  # Gradient accumulation (calculated to reach global_batch_size)
+  # gradient_accumulation_steps = global_batch_size / (micro_batch_size * seq_len * num_gpus)
+  # = 2_097_152 / (8 * 2048 * 6) = 2_097_152 / 98_304 = 21.33 ~= 21 steps
+  # Total steps = 20B / 2M = 10,000 steps (~4-5 days on 6x H200)
+  gradient_accumulation_steps: 21
+
+  # Optimizer configuration (AdamW)
+  optimizer: "adamw"
+  learning_rate: 4.0e-4           # Peak learning rate (will tune between 3e-4 and 6e-4)
+  weight_decay: 0.1               # AdamW weight decay
+  adam_beta1: 0.9                 # Adam beta1
+  adam_beta2: 0.95                # Adam beta2
+  adam_epsilon: 1.0e-8            # Adam epsilon
+  max_grad_norm: 1.0              # Gradient clipping norm
+
+  # Learning rate schedule (cosine decay with warmup)
+  lr_scheduler: "cosine"
+  warmup_ratio: 0.03              # 3% of total steps (2-5% recommended)
+  min_lr_ratio: 0.1               # Minimum LR = 10% of peak LR
+
+  # Mixed precision training
+  mixed_precision: "bf16"         # Use BF16 for H200 GPUs
+
+  # Memory optimizations
+  gradient_checkpointing: true    # Activation checkpointing to save memory
+
+  # Stability
+  use_stable_embedding: true      # Scale embeddings for stability
+
+  # Compilation (torch.compile)
+  compile_model: false            # Disabled due to FSDP + Flash Attention compatibility issues
+
+# ============================================================================
+# DATA CONFIGURATION
+# ============================================================================
+data:
+  # Dataset - Using full FineWeb-Edu (1.3T tokens available)
+  dataset_name: "HuggingFaceFW/fineweb-edu"
+  dataset_split: "train"          # Use full training set (we'll consume 20B tokens from it)
+  streaming: true                 # Use streaming mode for large dataset
+
+  # Data filtering
+  min_edu_score: 3.0              # Minimum educational score (3-5 range, 3+ is good quality)
+
+  # Data processing
+  num_workers: 4                  # Dataloader workers per GPU
+  prefetch_factor: 2              # Prefetch factor for dataloader
+  pin_memory: true                # Pin memory for faster GPU transfer
+
+  # Token packing
+  pack_sequences: true            # Pack multiple documents into sequences
+  shuffle_before_pack: true       # Shuffle documents before packing
+
+  # Validation split
+  validation_split: 0.005         # 0.5% for validation (~12.5M tokens from 2.5B)
+  validation_tokens: 50_000       # Tokens to use per validation run
+
+  # Data seed
+  seed: 42
+
+# ============================================================================
+# TOKENIZER CONFIGURATION
+# ============================================================================
+tokenizer:
+  type: "pretrained"              # "pretrained" or "train_new"
+
+  # If using pretrained tokenizer
+  pretrained_name: "gpt2"         # Use GPT-2 tokenizer (50257 tokens, will extend to 65536)
+
+  # If training new tokenizer
+  vocab_size: 65536               # Target vocabulary size
+  min_frequency: 2                # Minimum token frequency
+  special_tokens:
+    - "<|endoftext|>"
+    - "<|padding|>"
+
+# ============================================================================
+# FSDP (Fully Sharded Data Parallel) CONFIGURATION
+# ============================================================================
+fsdp:
+  enabled: true                   # Enable FSDP for multi-GPU training
+
+  # Sharding strategy
+  sharding_strategy: "FULL_SHARD" # FULL_SHARD, SHARD_GRAD_OP, or NO_SHARD
+
+  # Auto wrap policy
+  auto_wrap_policy: "transformer_layer"  # Wrap at transformer block level
+  min_num_params: 1000000         # Minimum parameters to wrap (1M params)
+
+  # Mixed precision
+  param_dtype: "bf16"             # Parameter dtype
+  reduce_dtype: "bf16"            # Gradient reduction dtype
+  buffer_dtype: "fp32"            # Buffer dtype (keep fp32 for stability)
+
+  # Optimization
+  use_orig_params: true           # Required for torch.compile compatibility
+  sync_module_states: true        # Sync module states across ranks
+  forward_prefetch: true          # Prefetch next layer during forward pass
+  backward_prefetch: "BACKWARD_PRE"  # Prefetch strategy for backward pass
+
+  # Gradient as bucket view (memory optimization)
+  gradient_as_bucket_view: true
+
+# ============================================================================
+# CHECKPOINTING
+# ============================================================================
+checkpointing:
+  checkpoint_dir: "/workspace/gpt/checkpoints"
+  save_interval: 1000             # Save every N steps
+  keep_last_n: 3                  # Keep last N checkpoints
+  save_optimizer: true            # Save optimizer states
+  async_save: true                # Async checkpoint saving
+
+  # Final checkpoint
+  final_checkpoint_dir: "/workspace/gpt/trained_model"
+  save_safetensors: true          # Save in safetensors format
+
+# ============================================================================
+# EVALUATION
+# ============================================================================
+evaluation:
+  # During training evaluation
+  eval_interval: 500              # Evaluate every N steps
+  eval_steps: 24                  # Number of eval batches (24 * 8 * 2048 ~= 393k tokens)
+
+  # Post-training benchmarks
+  run_benchmarks: true
+  benchmarks:
+    - "hellaswag"
+    - "arc_easy"
+    - "arc_challenge"
+    - "mmlu"
+    - "truthfulqa_mc2"
+
+  benchmark_batch_size: 4         # Batch size for benchmark evaluation
+
+# ============================================================================
+# LOGGING AND MONITORING (Weights & Biases)
+# ============================================================================
+logging:
+  # W&B configuration
+  use_wandb: true
+  wandb_project: "gpt-1b-training"
+  wandb_entity: null              # Set to your W&B username if needed
+  wandb_run_name: null            # Auto-generated if null
+
+  # Logging frequency
+  log_interval: 10                # Log metrics every N steps
+  log_gradients: false            # Log gradient histograms (expensive)
+  log_weights: false              # Log weight histograms (expensive)
+
+  # Metrics to track
+  track_metrics:
+    - "loss"
+    - "perplexity"
+    - "learning_rate"
+    - "grad_norm"
+    - "tokens_per_second"
+    - "mfu"
+    - "gpu_memory_allocated"
+    - "gpu_memory_reserved"
+
+  # System monitoring
+  log_system_metrics: true        # GPU util, memory, temp, power
+
+# ============================================================================
+# PATHS
+# ============================================================================
+paths:
+  project_dir: "/workspace/gpt"
+  cache_dir: "/workspace/gpt/.cache"
+  data_dir: "/workspace/gpt/data"
+  log_dir: "/workspace/gpt/logs"
+
+# ============================================================================
+# COMPUTE CONFIGURATION
+# ============================================================================
+compute:
+  num_gpus: 6                     # Number of GPUs (H200)
+  gpu_memory: 143771              # GPU memory in MB per GPU
+
+  # Performance tuning
+  cudnn_benchmark: true           # Enable cuDNN auto-tuner
+  tf32: true                      # Enable TF32 for Ampere+ GPUs
+
+  # Distributed training
+  backend: "nccl"                 # NCCL backend for distributed training
+  init_method: "env://"           # Initialization method
+
+# ============================================================================
+# OVERFITTING TEST CONFIGURATION
+# ============================================================================
+overfit_test:
+  enabled: false                  # Set to true to run overfitting test
+  num_samples: 2000               # Number of samples for overfit test
+  target_tokens: 4_000_000        # ~4M tokens for overfitting test
+  max_steps: 1000                 # Maximum steps for overfitting test
+  expected_loss: 0.1              # Target loss to verify overfitting capability
+
+# ============================================================================
+# MISCELLANEOUS
+# ============================================================================
+misc:
+  seed: 42                        # Global random seed
+  deterministic: false            # Enable deterministic mode (slower but reproducible)
+
+  # Save and resume
+  resume_from_checkpoint: null    # Path to checkpoint to resume from
+
+  # Debugging
+  detect_anomaly: false           # Enable anomaly detection (slow, for debugging)
+  profile: false                  # Enable profiling

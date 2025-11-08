@@ -1,0 +1,11 @@
+{"time":"2025-11-08T16:58:53.074605448Z","level":"INFO","msg":"stream: starting","core version":"0.22.3"}
+{"time":"2025-11-08T16:58:53.538171758Z","level":"INFO","msg":"stream: created new stream","id":"qaldjddb"}
+{"time":"2025-11-08T16:58:53.538763474Z","level":"INFO","msg":"stream: started","id":"qaldjddb"}
+{"time":"2025-11-08T16:58:53.538776476Z","level":"INFO","msg":"handler: started","stream_id":"qaldjddb"}
+{"time":"2025-11-08T16:58:53.538875869Z","level":"INFO","msg":"writer: started","stream_id":"qaldjddb"}
+{"time":"2025-11-08T16:58:53.538920954Z","level":"INFO","msg":"sender: started","stream_id":"qaldjddb"}
+{"time":"2025-11-08T16:59:26.57000368Z","level":"INFO","msg":"stream: closing","id":"qaldjddb"}
+{"time":"2025-11-08T16:59:27.018019775Z","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-08T16:59:27.258902412Z","level":"INFO","msg":"handler: closed","stream_id":"qaldjddb"}
+{"time":"2025-11-08T16:59:27.259126681Z","level":"INFO","msg":"sender: closed","stream_id":"qaldjddb"}
+{"time":"2025-11-08T16:59:27.259147424Z","level":"INFO","msg":"stream: closed","id":"qaldjddb"}
